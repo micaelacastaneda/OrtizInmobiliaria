@@ -8,7 +8,7 @@ const CONFIG={
   whatsapp:"5492241581041",        // para el link del chat: 549 + código de área (sin 0) + número (sin 15), solo dígitos
   subtitulo:"",
   color:"",
-  hero:{titulo:"Propiedades en Chascomús",texto:"Venta y alquiler de casas, departamentos, lotes y quintas. Datos completos y contacto directo con la inmobiliaria."},
+  hero:{titulo:"Propiedades en Chascomús",texto:"Venta y alquiler de casas, departamentos, lotes y quintas. Tu próximo hogar lo encontras acá"},
   sobre:"Somos una inmobiliaria local de Chascomús. Te ayudamos a comprar, vender o alquilar con precios claros, información completa de cada propiedad y acompañamiento hasta la firma.",
   stats:{anos:"5+",ops:"300+"}
 };
