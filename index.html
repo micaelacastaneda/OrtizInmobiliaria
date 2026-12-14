@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inmobiliaria</title>
+<meta name="description" content="Inmobiliaria: propiedades en venta y alquiler.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hd" id="hd"><div class="w"><div class="top"><a class="logo" href="#inicio">
+  <img data-logo alt="Logo Ortiz Propiedades">
+  <small data-sub></small>
+</a></small></a>
+<nav class="nv" aria-label="Principal"><a href="#inicio" data-r="inicio">Inicio</a><a href="#propiedades" data-r="propiedades">Propiedades</a><a href="#propiedades" id="nFav">Favoritos</a><a class="acc" href="#panel" data-r="panel" id="nAcc">Acceso inmobiliaria</a></nav></div></div></header>
+
+<main id="vInicio"><div class="w">
+ <section class="hero">
+  <div class="hc"><h1 id="heroT"></h1><p id="heroP"></p><a class="btn white" href="#propiedades">Ver propiedades</a></div></section>
+ <form class="bus" id="hs" onsubmit="return false" aria-label="Buscar propiedades">
+   <div><label for="hOp">Quiero</label><select id="hOp"><option value="Venta">Comprar</option><option value="Alquiler">Alquilar</option></select></div>
+   <div><label for="hTipo">Tipo</label><select id="hTipo"><option value="">Todos</option><option>Casa</option><option>Departamento</option><option>Lote</option><option>Quinta</option><option>Local</option></select></div>
+   <div><label for="hMax">Precio máximo</label><input id="hMax" type="number" min="0" placeholder="Sin límite"></div>
+   <div style="align-self:end"><button class="btn fill" style="width:100%" id="hGo">Buscar</button></div>
+ </form>
+ <section class="about"><div><h2>Sobre nosotros</h2><p id="aboutP"></p></div><div class="st2" id="stats2"></div></section>
+ <div class="sec"><div><h2>Catálogo</h2><p>Una selección de propiedades para vos</p></div><span><button class="circ" id="cPrev" aria-label="Anterior">‹</button> <button class="circ k" id="cNext" aria-label="Siguiente">›</button></span></div>
+ <div class="cats" id="tHome"></div>
+ <div class="sec"><h2>Recién actualizadas</h2><a href="#propiedades">Ver todas</a></div><div class="grid" id="gHome"></div>
+ <div class="sec"><h2>Cómo trabajamos</h2></div>
+ <section class="how"><div class="hi"><span class="bd2">Consulta sin cargo</span></div>
+  <ol class="steps"><li><i>1</i><div><b>Consulta sin cargo</b><span>Charlamos para entender qué buscás o qué querés vender.</span></div></li><li><i>2</i><div><b>Búsqueda y selección</b><span>Te mostramos solo propiedades verificadas que se ajustan a tu presupuesto.</span></div></li><li><i>3</i><div><b>Visita y tasación</b><span>Coordinamos las visitas y te damos toda la información de cada propiedad.</span></div></li><li><i>4</i><div><b>Revisión de documentación</b><span>Verificamos títulos y papeles antes de avanzar.</span></div></li><li><i>5</i><div><b>Acompañamiento hasta la firma</b><span>Estamos con vos hasta cerrar la operación.</span></div></li></ol></section>
+ <section class="cta"><h2>¿Querés vender o alquilar tu propiedad?</h2><a class="btn" id="ctaWa" target="_blank" rel="noopener" href="#">Consultar tasación</a></section>
+</div></main>
+
+<main class="w hid" id="vList">
+ <form class="fl" id="fil" onsubmit="return false" aria-label="Filtros">
+  <div><label for="fOp">Operación</label><select id="fOp"><option value="">Todas</option><option>Venta</option><option>Alquiler</option></select></div>
+  <div><label for="fTipo">Tipo</label><select id="fTipo"><option value="">Todos</option><option>Casa</option><option>Departamento</option><option>Lote</option><option>Quinta</option><option>Local</option></select></div>
+  <div><label for="fZona">Zona</label><select id="fZona"><option value="">Todas</option></select></div>
+  <div><label for="fAmb">Ambientes</label><select id="fAmb"><option value="0">Todos</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+  <div><label for="fMax">Precio máx.</label><input id="fMax" type="number" min="0" placeholder="Sin límite"></div>
+  <div><label for="fOrd">Ordenar</label><select id="fOrd"><option value="new">Más recientes</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></div>
+  <div class="chk"><input type="checkbox" id="fCre"><label for="fCre">Apto crédito</label></div>
+  <div class="chk"><input type="checkbox" id="fMas"><label for="fMas">Acepta mascotas</label></div>
+  <div class="chk"><input type="checkbox" id="fFav"><label for="fFav">Mis favoritos</label></div>
+ </form>
+ <div class="sec"><h2>Propiedades</h2><span id="cnt" aria-live="polite"></span></div><div class="grid" id="grid"></div>
+</main>
+
+<div id="vFicha" class="hid" role="dialog" aria-label="Ficha de la propiedad"></div>
+
+<main class="w pn hid" id="vPanel">
+ <h2>Panel de la inmobiliaria</h2>
+ <div class="gate hid" id="gate"><h3>Acceso para inmobiliarias</h3><p style="color:var(--su)">Para cargar o editar propiedades necesitás ingresar con una cuenta que tenga permiso de edición sobre este sitio.</p><a class="btn fill" href="#inicio">Volver al inicio</a></div>
+ <div id="pOk">
+  <nav class="pt" aria-label="Panel"><a href="#panel" data-r="panel">Mis propiedades</a><a href="#panel-nueva" data-r="panel-nueva" id="pNew">Nueva propiedad</a></nav>
+  <div class="note" id="adNote"></div>
+  <section id="pLst"><div class="stats" id="stats"></div><div class="sec"><h2 style="font-size:1.2rem">Avisos</h2><span><button class="btn sm" id="renew">Renovar vencidos</button> <button class="btn sm" id="seed">Cargar ejemplos</button></span></div><div class="list" id="lst"></div></section>
+  <section id="pNue" class="hid">
+   <h3 id="fTitle" style="margin-bottom:10px">Cargar propiedad</h3>
+   <form class="f" id="pf">
+    <div class="full"><label>Completitud del aviso</label><div class="meter"><div id="mt"></div></div><small id="mtx" style="color:var(--su)"></small></div>
+    <div class="full"><label for="titulo">Título *</label><input id="titulo" required maxlength="80"></div>
+    <div><label for="op">Operación *</label><select id="op"><option>Venta</option><option>Alquiler</option></select></div>
+    <div><label for="tipo">Tipo *</label><select id="tipo"><option>Casa</option><option>Departamento</option><option>Lote</option><option>Quinta</option><option>Local</option></select></div>
+    <div><label for="zona">Zona o barrio *</label><input id="zona" required></div>
+    <div><label for="precio">Precio *</label><input id="precio" type="number" min="1" required></div>
+    <div><label for="moneda">Moneda</label><select id="moneda"><option>USD</option><option>ARS</option></select></div>
+    <div><label for="expensas">Expensas (ARS/mes)</label><input id="expensas" type="number" min="0"></div>
+    <div><label for="amb">Ambientes</label><input id="amb" type="number" min="0"></div>
+    <div><label for="dorm">Dormitorios</label><input id="dorm" type="number" min="0"></div>
+    <div><label for="banos">Baños</label><input id="banos" type="number" min="0"></div>
+    <div><label for="coch">Cocheras</label><input id="coch" type="number" min="0"></div>
+    <div><label for="mcub">m² cubiertos</label><input id="mcub" type="number" min="0"></div>
+    <div><label for="mdes">m² descubiertos</label><input id="mdes" type="number" min="0"></div>
+    <div><label for="ant">Antigüedad (años)</label><input id="ant" type="number" min="0"></div>
+    <div><label for="estado">Estado</label><select id="estado"><option>Disponible</option><option>Reservada</option><option>Vendida / Alquilada</option></select></div>
+    <div class="chk"><input type="checkbox" id="cre"><label for="cre">Apto crédito</label></div>
+    <div class="chk"><input type="checkbox" id="mas"><label for="mas">Acepta mascotas</label></div>
+    <div class="full"><label for="desc">Descripción</label><textarea id="desc" rows="3"></textarea></div>
+    <div class="full"><label for="ubi">Ubicación exacta: pegá el link largo de Google Maps o las coordenadas (ej: -35.5736, -58.0100)</label><input id="ubi" placeholder="Opcional, pero recomendado"></div><div class="chk full"><input type="checkbox" id="ubiO"><label for="ubiO">Mostrar solo zona aproximada, sin marcar la dirección exacta</label></div>
+    <div class="full"><label for="fotos">Fotos: un link https:// por línea (la primera es la portada)</label><textarea id="fotos" rows="3" placeholder="Opcional"></textarea></div>
+    <div class="full" style="display:flex;gap:8px"><button class="btn fill" type="submit" id="sv">Publicar propiedad</button><a class="btn" href="#panel" id="cl">Cancelar</a></div>
+   </form>
+  </section>
+ </div>
+</main>
+
+<footer><div class="w" id="foot"></div></footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
